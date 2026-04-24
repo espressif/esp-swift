@@ -118,7 +118,7 @@ function(idf_component_register_swift target_component)
     set_target_properties(${target_component} PROPERTIES COMPILE_OPTIONS "")
 
     # Configure Swift compiler flags for Embedded Swift.
-    target_compile_options(${target_component} PUBLIC "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
+    target_compile_options(${target_component} PRIVATE "$<$<COMPILE_LANGUAGE:Swift>:SHELL:
         -target riscv32-none-none-eabi
         ${arch_flags}
         -Xfrontend -function-sections
